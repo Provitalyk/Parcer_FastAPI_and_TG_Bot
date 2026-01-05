@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новости</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input, button { padding: 10px; font-size: 16px; }
+        .news { margin-top: 30px; }
+        .article { border: 1px solid #ccc; margin-bottom: 15px; padding: 15px; border-radius: 8px; }
+        .title { font-size: 1.2em; color: #0056b3; }
+        .desc { color: #555; margin: 10px 0; }
+        .meta { font-size: 0.9em; color: #777; }
+        .actions { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>📰 Поиск новостей</h1>
+    <form method="get" action="/search">
+    <input type="text" name="q" placeholder="Введите запрос" value="{{ query }}" required />
+
+    <select name="source">
+        {% for key, name in sources.items() %}
+        <option value="{{ key }}" {% if source == key %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">🔍 Поиск</button>
+</form>
+
+    {% if articles %}
+    <div class="news">
+        <h2>Результаты по запросу: "{{ query }}"</h2>
+
+        <!-- Кнопка PDF -->
+        <div class="actions">
+            <a href="/pdf?q={{ query }}" target="_blank">
+                <button>📥 Скачать как PDF</button>
+            </a>
+        </div>
+
+        {% for article in articles %}
+        <div class="article">
+            <div class="title"><a href="{{ article.url }}" target="_blank">{{ article.title }}</a></div>
+            <div class="desc">{{ article.description }}</div>
+            <div class="meta">Опубликовано: {{ article.publishedAt }} | Источник: {{ article.source.name }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% elif query %}
+    <p>❌ Новостей не найдено.</p>
+    {% endif %}
+</body>
+</html>

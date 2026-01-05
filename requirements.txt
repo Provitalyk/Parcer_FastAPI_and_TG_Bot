@@ -1,0 +1,16 @@
+python-telegram-bot
+fastapi
+uvicorn
+asyncio
+threading
+requests
+jinja2
+python-dotenv
+weasyprint
+pdfkit
+wkhtmltopdf
+feedparser
+logging
+hashlib
+typing
+sqlite3
